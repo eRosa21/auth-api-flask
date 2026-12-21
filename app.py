@@ -20,10 +20,18 @@ def login():
     email = data.get("email")
     password = data.get("password")
 
-    if (username or email) and password:
-        print("validado")
+    if not password or not (username or email):
+        return jsonify({"message": "Informe username ou email, e a senha"}), 400
 
-    return jsonify("message": "credenciais inválidas"), 400
+    if username:
+        user = User.query.filter_by(username=username).first()
+    else:
+        user = User.query.filter_by(email=email).first()
+
+    if user and user.password == password:
+        return jsonify({"message": "Login bem-sucedido"}), 200
+
+    return jsonify({"message": "Credenciais inválidas"}), 401
 
 if __name__ == "__main__":
     app.run(debug=True)
