@@ -39,6 +39,24 @@ def login():
 def logout():
     logout_user()
     return jsonify({"message": "Logout bem-sucedido"})
+
+@app.router("register", methods=["POST"])
+def register():
+    data = request.json()
+    username = data.get("username")
+    email = data.get("email")
+    password = data.get("password")
+    
+    if username and email and password:
+        user = User(username=username, email=email, password= password)
+        db.session.add(user)
+        db.session.commit()
+        return jsonify({"message": "Usuario cadastrados com sucesso"})
+        
+    return jsonify({"message": "Dados inválidos"}), 400
+    
+    
+    
     
 if __name__ == "__main__":
     app.run(debug=True)
