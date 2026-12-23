@@ -40,7 +40,7 @@ def logout():
     logout_user()
     return jsonify({"message": "Logout bem-sucedido"})
 
-@app.router("register", methods=["POST"])
+@app.route("register", methods=["POST"])
 def register():
     data = request.json()
     username = data.get("username")
@@ -54,7 +54,32 @@ def register():
         return jsonify({"message": "Usuario cadastrados com sucesso"})
         
     return jsonify({"message": "Dados inválidos"}), 400
+
+
+@app.route("/user/<int:user_id>", methods= ["GET"])
+@login_required
+def ler_user(user_id):
+    user = User.query.get(user_id)
     
+    if user:
+        return jsonify({"username":user.username})
+    
+    return jsonify({"message": "Usuario não encontrado"}),404
+ 
+@app.route("/user/<int:user_id>", methods= ["GET"])
+@login_required
+def atualizar_user(user_id):
+    data = request.json()
+    user = User.query.get(user_id)
+
+    if user and data.get("password"):
+        user.password = data.get("password", user.password)
+        user.email = data.get("email", user.email)
+        db.session.commit()
+        
+        return jsonify({"message": "Informações do usuário atualizado com sucesso"})
+    
+    return jsonify({"message": "Usuario não encontrado"}),404           
     
     
     
