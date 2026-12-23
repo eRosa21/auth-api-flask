@@ -1,7 +1,7 @@
 from flask import Flask,request, jsonify
 from models.user import User
 from database import db
-from flask_login import LoginManager, login_user, current_user
+from flask_login import LoginManager, login_user, current_user, logout_user, login_required
 
 
 app = Flask(__name__)
@@ -34,6 +34,12 @@ def login():
 
     return jsonify({"message": "Credenciais inválidas"}), 401
 
+@app.route("/logout", methods=["GET"])
+@login_required
+def logout():
+    logout_user()
+    return jsonify({"message": "Logout bem-sucedido"})
+    
 if __name__ == "__main__":
     app.run(debug=True)
 
