@@ -48,7 +48,7 @@ def register():
     password = data.get("password")
     
     if username and email and password:
-        user = User(username=username, email=email, password= password)
+        user = User(username=username, email=email, password= password, role="user")
         db.session.add(user)
         db.session.commit()
         return jsonify({"message": "Usuario cadastrados com sucesso"})
@@ -71,7 +71,10 @@ def ler_user(user_id):
 def atualizar_user(user_id):
     data = request.json()
     user = User.query.get(user_id)
-
+    
+    if user_id != current_user.id and current_user.role == "user":
+        return jsonify({"message": "Não é possível atualizar outro usuário quando não for admin"}), 403
+    
     if user and data.get("password"):
         user.password = data.get("password", user.password)
         user.email = data.get("email", user.email)
@@ -85,6 +88,9 @@ def atualizar_user(user_id):
 @login_required
 def deletar_user(user_id):
     user = User.query.get(user_id)
+    
+    if current_user.role != "admin":
+        return jsonify({"message": "Não é possível deletar outro usuário quando não for admin"}), 403
     
     if user_id == current_user.id:
         return jsonify ({"message": "Não é possível deletar o seu usuário quando estiver logado"}), 403
