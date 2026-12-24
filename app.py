@@ -6,7 +6,7 @@ from flask_login import LoginManager, login_user, current_user, logout_user, log
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "senha_super_secreta" 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///database.db"
+app.config["SQLALCHEMY_DATABASE_URI"] = "mysql+pymysql://admin:admin@127.0.0.1:3307/flask-crud"
 
 login_manager = LoginManager()
 db.init_app(app)
@@ -40,7 +40,7 @@ def logout():
     logout_user()
     return jsonify({"message": "Logout bem-sucedido"})
 
-@app.route("register", methods=["POST"])
+@app.route("/register", methods=["POST"])
 def register():
     data = request.json()
     username = data.get("username")

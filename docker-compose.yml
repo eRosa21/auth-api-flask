@@ -1,0 +1,15 @@
+services:
+  db:
+    image: mysql:latest
+    restart: always
+    environment:
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: admin
+      MYSQL_DATABASE: flask-crud
+      MYSQL_ROOT_PASSWORD: admin123
+    ports:
+      - "3307:3306"
+    volumes:
+      - type: bind
+        source: 'C:\Users\Esthéfano\Desktop\auth-api-flask\mysql'
+        target: /var/lib/mysql
